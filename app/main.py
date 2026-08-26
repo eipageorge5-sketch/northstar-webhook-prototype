@@ -3,11 +3,14 @@ from .models import InventoryUpdate
 from .inventory import update_inventory, get_product
 import hmac
 import hashlib
-
+import os
 
 app = FastAPI()
 
-WEBHOOK_SECRET = "northstar-secret-key"
+WEBHOOK_SECRET = os.getenv(
+    "WEBHOOK_SECRET",
+    "northstar-secret-key"
+)
 
 
 @app.get("/")
