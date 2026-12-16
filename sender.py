@@ -27,7 +27,7 @@ headers = {
 }
 
 response = requests.post(
-    "http://127.0.0.1:8000/webhook/inventory",
+    "northstar-webhook-prototype.onrender.com",
     json=payload,
     headers=headers
 )
